@@ -17,9 +17,95 @@
 
     <body>
         <header>
-            <p>Hola mundo
+           <h1 class="text-center">CLIENTES REGISTRADOS</h1>
+           <h2 class="text-center">REGISTRAR USUARIO</h2>
         </header>
-        <main></main>
+        <form action="/valores" method="post">
+        <main class="my-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <input type="text"
+                        name="dni"
+                        placeholder="Coloca tu DNI"
+                        maxlength="8"
+                        required
+                        class="form-control"
+                        >
+                    </div>
+                    <div class="col-lg-3">
+                        <input type="text"
+                        name="nombres"
+                        placeholder="Coloca tus Nombres"
+                        required
+                        class="form-control"
+                        >
+                    </div>
+                     <div class="col-lg-3">
+                        <input type="email"
+                        name="correo"
+                        placeholder="Coloca tu Correo Electronico"
+                        required
+                        class="form-control"
+                        >
+                    </div>
+                       <div class="col-lg-3">
+                        <input type="tel"
+                        name="celular"
+                        placeholder="Coloca tu Celular"
+                        required
+                        maxlength="9"
+                        class="form-control"
+                        >
+                    </div>
+                </div>
+            </div>
+        </main>
+        <main>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <button type="submit" class="form-control  bg-dark text-white">AGREGAR CLIENTE</button>
+                    </div>
+                    <div class="col-lg-6">
+                        <button type="submit" class="form-control bg-primary text-white">LIMPIAR</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        </form>
+
+        <div class="container">
+        <table class="table my-5">
+    
+        <thead class="table-dark">
+        <tr>
+            <td>DNI</td>
+            <td>Nombres</td>
+            <td>Correo</td>
+            <td>Celular</td>
+             <td>Acciones</td>
+        </tr>
+        </thead>
+        <tbody>
+        <% usuarios.forEach(function(usuario) { %>
+      
+        <tr>
+            <td><%= usuario.dni %></td>
+            <td><%= usuario.nombres %></td>
+            <td><%= usuario.correo %></td>
+            <td><%= usuario.celular %></td>
+            <td>
+                <a href="">Editar</a>
+
+
+                <button>Eliminar</button>
+            </td>
+        </tr>
+        <% }); %>
+        </tbody>
+        </table>
+        </div>
         <footer>
             <!-- place footer here -->
         </footer>
