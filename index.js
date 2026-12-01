@@ -37,7 +37,7 @@ app.get('/', function(req, res) {
 });
 
 // MOSTRAR ALUMNOS
-app.get('/usuarios', function(req, res) {
+app.get('/alumnos', function(req, res) {
 
     conexion.query("SELECT * FROM info", function(error, resultados) {
 
