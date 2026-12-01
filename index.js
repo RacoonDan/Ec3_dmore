@@ -32,7 +32,7 @@ app.get('/usuarios', function(req, res){
         if(error){
             throw error;
         }else{
-            res.render("usuarios", {
+            res.render("alumnos", {
                 usuarios: resultados
             });
         }
