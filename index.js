@@ -53,33 +53,10 @@ app.get('/alumnos', function(req, res) {
 });
 
 // REGISTRAR MENSAJES
-app.post('/validar', function(req, res) {
 
-    const { nombres, celular, correo, mensaje } = req.body;
-
-    const sql = `
-        INSERT INTO mensaje (nombres, celular, correo, mensaje)
-        VALUES (?, ?, ?, ?)
-    `;
-
-    conexion.query(sql, [nombres, celular, correo, mensaje], function(error) {
-
-        if (error) {
-            console.error("Error al registrar mensaje:", error.message);
-            return res.status(500).send("Error al registrar mensaje");
-        }
-
-        res.send(`
-            <script>
-                alert("Datos enviados correctamente");
-                window.location.href="/";
-            </script>
-        `);
-    });
-});
 
 // REGISTRAR ALUMNOS
-app.post('/valores', function(req, res) {
+app.post('/alumnos', function(req, res) {
 
     const { dni, nombres, correo, celular } = req.body;
 
@@ -100,7 +77,7 @@ app.post('/valores', function(req, res) {
 });
 
 // INICIAR SERVIDOR
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8080;
 
 app.listen(PORT, () => {
     console.log(`Servidor Node.js ejecutándose en puerto ${PORT}`);
