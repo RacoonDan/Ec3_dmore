@@ -47,7 +47,7 @@ app.get('/alumnos', function(req, res) {
         }
 
         res.render("alumnos", {
-            usuarios: resultados
+            alumnos: resultados
         });
     });
 });
@@ -95,7 +95,7 @@ app.post('/valores', function(req, res) {
             return res.status(500).send("Error al registrar alumno");
         }
 
-        res.redirect("/usuarios");
+        res.redirect("/alumnos");
     });
 });
 
